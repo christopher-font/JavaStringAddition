@@ -8,6 +8,24 @@ public class StringAddition {
 			
 			return finishedString;
 		}
+		
+		public static String strip_empty_zeros_from_String(String str) {
+			boolean is_First_Pass = true;
+			String finishedString = "";
+			
+			for (int i = 0; i < str.length(); i++) {
+				char value = str.charAt(i);
+				boolean is_less_than_String_9 = value <= '9';
+				if (value >= '1' && is_less_than_String_9 && is_First_Pass) {
+					is_First_Pass = false;
+					finishedString += value;					
+				} else if (value >= '0' && is_less_than_String_9 && (!is_First_Pass)) {
+					finishedString += value;					
+				}
+			}
+			
+			return finishedString;
+		}
 
 		public static String stringAddition(String num1, String num2) {
 			if (num1.length() < num2.length()) {
@@ -70,11 +88,11 @@ public class StringAddition {
 		public static void main(String[] args) {
 			try {
 				if (args.length > 2) throw new Exception("Too many arguments!");
-			String x = args[0];
-			String y = args[1];
+				if (args.length < 2) throw new Exception("Too few arguments!");
+			String x = strip_empty_zeros_from_String(args[0]);
+			String y = strip_empty_zeros_from_String(args[1]);
 			
 			String output = stringAddition(x, y);
-			
 			
 			System.out.println(output);
 			} catch (Exception e) {
