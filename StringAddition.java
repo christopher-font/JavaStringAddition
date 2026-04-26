@@ -23,6 +23,10 @@ public class StringAddition {
 					finishedString += value;					
 				}
 			}
+
+			if (is_First_Pass) {
+				finishedString = "0";
+			}
 			
 			return finishedString;
 		}
